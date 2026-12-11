@@ -1,0 +1,60 @@
+import { EmptyRequest } from "@shared/proto/cline/common"
+import supernovaMark from "@/assets/astranova-supernova-mark.png"
+import { UiServiceClient } from "@/services/grpc-client"
+
+interface HomeHeaderProps {
+	shouldShowQuickWins?: boolean
+}
+
+const HomeHeader = ({ shouldShowQuickWins = false }: HomeHeaderProps) => {
+
+	const handleTakeATour = async () => {
+		try {
+			await UiServiceClient.openWalkthrough(EmptyRequest.create())
+		} catch (error) {
+			console.error("Error opening walkthrough:", error)
+		}
+	}
+
+	const headingText = "What can I do for you?"
+
+	return (
+		<div className="flex flex-col items-center mb-5 select-none">
+			<div className="relative flex items-center justify-center mt-5 mb-2.5">
+				<img
+					alt="AstraNova"
+					className="relative size-24 object-contain"
+					draggable={false}
+					src={supernovaMark}
+				/>
+			</div>
+
+			<div
+				aria-label="AstraNova"
+				className="flex items-baseline justify-center mb-2 text-base tracking-[0.26em] uppercase opacity-80">
+				<span className="font-light text-foreground/85">ASTRA</span>
+				<span className="font-bold" style={{ color: "#bae6fd" }}>
+					NOVA
+				</span>
+			</div>
+
+			<div className="text-center flex items-center justify-center px-4">
+				<h1 className="m-0 text-[15px] font-medium text-foreground/80 tracking-normal">{headingText}</h1>
+			</div>
+
+			{shouldShowQuickWins && (
+				<div className="mt-4">
+					<button
+						className="flex items-center gap-2 px-4 py-2 rounded-full border border-border-panel bg-white/2 hover:bg-list-background-hover transition-colors duration-150 ease-in-out text-code-foreground text-sm font-medium cursor-pointer"
+						onClick={handleTakeATour}
+						type="button">
+						Take a Tour
+						<span className="codicon codicon-play scale-90" />
+					</button>
+				</div>
+			)}
+		</div>
+	)
+}
+
+export default HomeHeader

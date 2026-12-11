@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="an-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="55%" stop-color="#060811"/>
+      <stop offset="100%" stop-color="#0a0916"/>
+    </linearGradient>
+    <linearGradient id="an-lens-top" x1="0.14" y1="0.82" x2="0.86" y2="0.18">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="28%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#e0f2fe"/>
+      <stop offset="76%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="an-lens-bot" x1="0.14" y1="0.82" x2="0.86" y2="0.18">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="30%" stop-color="#0ea5e9" stop-opacity="0.7"/>
+      <stop offset="62%" stop-color="#e2e8f0"/>
+      <stop offset="85%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="an-horizon" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="an-glow" cx="50%" cy="50%" r="44%">
+      <stop offset="38%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="24" y="24" width="976" height="976" rx="210" fill="url(#an-bg)" stroke="#1f293d" stroke-width="6"/>
+  <circle cx="512" cy="512" r="400" fill="url(#an-glow)"/>
+  <path d="M 122 720 C 265 530, 325 258, 520 258 C 675 258, 765 362, 902 304 C 770 482, 705 766, 504 766 C 345 766, 255 662, 122 720 Z" fill="#18223d" fill-opacity="0.34"/>
+  <path d="M 122 720 C 258 518, 315 248, 518 248 C 678 248, 765 352, 902 304" fill="none" stroke="url(#an-lens-top)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 122 720 C 260 658, 342 774, 508 774 C 708 774, 770 492, 902 304" fill="none" stroke="url(#an-lens-bot)" stroke-width="14" stroke-linecap="round"/>
+  <line x1="140" y1="710" x2="884" y2="314" stroke="#64748b" stroke-opacity="0.32" stroke-width="3"/>
+  <circle cx="512" cy="512" r="184" fill="#000000" stroke="url(#an-horizon)" stroke-width="11"/>
+</svg>

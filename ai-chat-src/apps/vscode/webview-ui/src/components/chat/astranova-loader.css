@@ -1,0 +1,110 @@
+/* AstraNova working/loading animation: a black hole with a lensed 3D split
+   accretion disk, orbiting stars and twinkling background stars. Pure SVG + CSS, no JS. */
+
+.astranova-loader {
+	display: inline-block;
+	flex: none;
+	vertical-align: middle;
+	overflow: visible;
+}
+
+/* Light flows seamlessly around the front and back arcs of the tilted accretion disk
+   (each half-arc has pathLength=60, total cycle=120). */
+.astranova-loader .an-disk-flow {
+	stroke-dasharray: 28 92;
+	animation: an-flow-front 2.4s linear infinite;
+}
+
+.astranova-loader .an-disk-flow-back {
+	stroke-dasharray: 28 92;
+	animation: an-flow-back 2.4s linear infinite;
+}
+
+/* Gravitational halo gently breathes around exact SVG viewBox center. */
+.astranova-loader .an-halo {
+	transform-box: view-box;
+	transform-origin: 32px 32px;
+	animation: an-breathe 3.2s ease-in-out infinite;
+}
+
+/* Stars orbiting at different radii and speeds around exact SVG viewBox center. */
+.astranova-loader .an-orbit {
+	transform-box: view-box;
+	transform-origin: 32px 32px;
+}
+.astranova-loader .an-orbit-a {
+	animation: an-spin 3.4s linear infinite;
+}
+.astranova-loader .an-orbit-b {
+	animation: an-spin 5.6s linear infinite reverse;
+}
+.astranova-loader .an-orbit-c {
+	animation: an-spin 8.5s linear infinite;
+}
+
+/* Background stars twinkle out of phase. */
+.astranova-loader .an-twinkle {
+	animation: an-twinkle 2.6s ease-in-out infinite;
+}
+.astranova-loader .an-twinkle-2 {
+	animation-delay: 0.9s;
+}
+.astranova-loader .an-twinkle-3 {
+	animation-delay: 1.7s;
+}
+
+@keyframes an-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@keyframes an-flow-front {
+	0% {
+		stroke-dashoffset: 30;
+	}
+	100% {
+		stroke-dashoffset: -90;
+	}
+}
+@keyframes an-flow-back {
+	0% {
+		stroke-dashoffset: -30;
+	}
+	100% {
+		stroke-dashoffset: -150;
+	}
+}
+@keyframes an-breathe {
+	0%,
+	100% {
+		opacity: 0.55;
+		transform: scale(0.96);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.04);
+	}
+}
+@keyframes an-twinkle {
+	0%,
+	100% {
+		opacity: 0.15;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+/* Respect the OS "reduce motion" setting: show a still frame. */
+@media (prefers-reduced-motion: reduce) {
+	.astranova-loader .an-disk-flow,
+	.astranova-loader .an-disk-flow-back,
+	.astranova-loader .an-halo,
+	.astranova-loader .an-orbit,
+	.astranova-loader .an-twinkle {
+		animation: none;
+	}
+	.astranova-loader .an-twinkle {
+		opacity: 0.7;
+	}
+}
